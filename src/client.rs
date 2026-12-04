@@ -1,6 +1,6 @@
 //! Main client for interacting with the Grok API
 
-use crate::chat::{ChatCompletion, ChatRequest, ChatResponse, Message, Model, Tool, ChatChunk};
+use crate::chat::{ChatChunk, ChatCompletion, ChatRequest, ChatResponse, Message, Model, Tool};
 use crate::collections::CollectionManager;
 use crate::error::{GrokError, Result};
 use crate::session::SessionManager;
@@ -342,8 +342,12 @@ impl ClientBuilder {
 
     /// Build the client
     pub fn build(self) -> Result<Client> {
-        let api_key = self.api_key.ok_or_else(|| GrokError::InvalidConfig("API key is required".to_string()))?;
-        let base_url = self.base_url.unwrap_or_else(|| "https://api.x.ai/v1".to_string());
+        let api_key = self
+            .api_key
+            .ok_or_else(|| GrokError::InvalidConfig("API key is required".to_string()))?;
+        let base_url = self
+            .base_url
+            .unwrap_or_else(|| "https://api.x.ai/v1".to_string());
 
         let mut http_client_builder = HttpClient::builder();
 
